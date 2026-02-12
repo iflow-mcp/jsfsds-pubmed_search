@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_jsfsds-pubmed_search"
+version = "0.1.0"
+description = "PubMed 文献智能分析 MCP 服务"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "mcp[cli]",
+    "requests",
+    "biopython",
+    "python-dotenv",
+    "python-json-logger",
+]
+
+[project.scripts]
+pubmed-search = "mcp_pubmed_service.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_pubmed_service"]

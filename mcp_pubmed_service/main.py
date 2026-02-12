@@ -40,12 +40,7 @@ logger.addHandler(stream_handler)
 output_dir = os.path.join(parent_dir, "output")
 os.makedirs(output_dir, exist_ok=True)
 logger.info(f"输出目录: {output_dir}")
-
-# 初始化 MCP 服务器
-mcp_server = FastMCP(
-    "PubMed Analyzer",
-    description="用于分析 PubMed 检索结果的 MCP 服务器"
-)
+mcp_server = FastMCP("PubMed Analyzer")
 
 # 加载 .env 配置
 load_dotenv()
